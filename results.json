@@ -1,0 +1,62 @@
+[
+  {
+    "file": "text.txt",
+    "bytes": 6732,
+    "v1": 5183,
+    "v2": 4585,
+    "v3": 3176,
+    "zip": 3150,
+    "seven": 3097,
+    "mode": "DEFLATE",
+    "exact": true,
+    "sha256": "6f4fb9b3107d9d2c414999bc8ddcf83e3282069e61e023f2c074e82638ed803d"
+  },
+  {
+    "file": "voice.wav",
+    "bytes": 1073084,
+    "v1": 1052450,
+    "v2": 645715,
+    "v3": 491999,
+    "zip": 796203,
+    "seven": 626923,
+    "mode": "PCM16 bậc 2 + DEFLATE",
+    "exact": true,
+    "sha256": "14e61672f2938219fa2f53bb9051c039310ac81ab635ba1571d80b36322cd7db"
+  },
+  {
+    "file": "grace_hopper.jpg",
+    "bytes": 61306,
+    "v1": 61327,
+    "v2": 61327,
+    "v3": 61167,
+    "zip": 61349,
+    "seven": 61415,
+    "mode": "DEFLATE",
+    "exact": true,
+    "sha256": "a8ca6d734765703b09728ab47fe59f473d93ae3967fc24c7c0288c3c7adb7130"
+  },
+  {
+    "file": "photo.bmp",
+    "bytes": 921654,
+    "v1": 790228,
+    "v2": 673760,
+    "v3": 416421,
+    "zip": 590013,
+    "seven": 512417,
+    "mode": "RGB + sai phân 3 + DEFLATE",
+    "exact": true,
+    "sha256": "2b1f9b76d630aef0dcf569d93069fd9eb339198e398b13550928254477d168af"
+  },
+  {
+    "file": "msft.csv",
+    "bytes": 3211,
+    "v1": 2468,
+    "v2": 2026,
+    "v3": 1186,
+    "zip": 1270,
+    "seven": 1099,
+    "mode": "DEFLATE",
+    "exact": true,
+    "sha256": "180aca6f43b70e029946c29d25fea55f7acc49ff8f09e908881a0b35d805ecc9"
+  }
+]

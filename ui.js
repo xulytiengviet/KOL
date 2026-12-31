@@ -18,7 +18,7 @@ function orbit(){
  }
 }
 orbit()
-let mode=0,src,best,nameOut,url,ticket=0
+let mode=0,src,restored,url,ticket=0
 const titles=['Văn bản','Giọng nói','Hình ảnh','Dãy số'],icons=['M3 7V4H21V7M12 4V20M8 20H16','M3 10V14M7 6V18M12 2V22M17 6V18M21 10V14','M3 3H21V21H3ZM3 17L9 11L13 15L17 10L21 14M8 7H9','M10 3L6 21M18 3L14 21M4 9H21M3 15H20']
 titles.forEach((t,i)=>{let b=document.createElement('button');b.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="'+icons[i]+'"/></svg>'+t;b.onclick=()=>select(i);$('tabs').append(b)})
 let active,rows=[]
@@ -29,13 +29,40 @@ function csv(data,name){
  const lines=[Object.keys(data[0]),...data.map(r=>Object.values(r))]
  download(new Blob(['\ufeff'+lines.map(line=>line.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}),name+'.csv')
 }
-const titles2=['Văn bản Việt','Giọng nói Việt','Ảnh JPEG','Ảnh BMP','Giá cổ phiếu CSV']
-results.forEach((r,i)=>{
- let tr=document.createElement('tr'),nums=[r.v1,r.v2,r.v3,r.zip,r.seven]
- tr.innerHTML='<td>'+titles2[i]+'<div class="sub">'+r.mode+'</div></td><td>'+fmt(r.bytes)+'</td>'+nums.map(n=>'<td class="'+(n===Math.min(...nums)?'best':'')+'">'+fmt(n)+'</td>').join('')
- $('measured').append(tr)
-})
-$('report').onclick=()=>csv(results,'Trit-Lab-3.0')
+const titles2=['Văn bản Việt','Giọng nói Việt','Ảnh JPEG','Ảnh BMP','Giá cổ phiếu CSV','Bản chép lời','Giọng nói thứ hai','Hoa · JPEG','Hoa · BMP','Stocks.csv']
+function compare31(strict){
+ $('measured').textContent=''
+ $('only').setAttribute('aria-pressed',strict);$('auto').setAttribute('aria-pressed',!strict)
+ let wins=0,loss=0
+ results.forEach((r,i)=>{
+  if(i%5===0){
+   let group=document.createElement('tr');group.className='group'
+   group.innerHTML='<td colspan="8">'+(i?'Bộ kiểm tra bổ sung':'Bộ dùng để phát triển')+'</td>';$('measured').append(group)
+  }
+  let current=strict?r.noDeflate:r.v3
+  let tr=document.createElement('tr'),nums=[r.v1,r.v2,r.v30,current,r.zip,r.seven]
+  if(current===Math.min(...nums))wins++
+  if(current>r.v30)loss++
+  tr.innerHTML='<td>'+titles2[i]+'<div class="sub">'+(strict&&r.mode.includes('DEFLATE')?'Vòng hoặc lưu nguyên':r.mode)+'</div></td><td>'+fmt(r.bytes)+'</td>'+nums.map(n=>'<td class="'+(n===Math.min(...nums)?'best':'')+'">'+fmt(n)+'</td>').join('')
+  $('measured').append(tr)
+ })
+ $('tally').textContent='V3.1 có gói nhỏ nhất trên '+wins+'/'+results.length+' tệp, kể cả đồng hạng. '+(loss?'Có '+loss+' gói lớn hơn V3.0.':'Không có gói nào lớn hơn V3.0 trong bộ mẫu này.')
+}
+$('auto').onclick=()=>compare31(false);$('only').onclick=()=>compare31(true);compare31(false)
+$('report').onclick=()=>csv(results,'Trit-Lab-3.1')
+function illustrate(){
+ let x=Number($('value').value),q=Math.floor((x+4)/9),r=x-9*q,v=x
+ $('current').textContent=fmt(x)
+ let digits=[]
+ for(let i=0;i<11;i++){
+  let hi=Math.floor((v+1)/3),t=v-3*hi
+  digits.unshift('<b>'+['−1','0','+1'][1+t]+'</b>');v=hi
+ }
+ $('trits').innerHTML=digits.join('')
+ $('math').textContent='9 × ('+fmt(q)+') + ('+r+') = '+fmt(9*q+r)
+ $('explain').textContent='Nếu bỏ phần dư, kết quả là '+fmt(q*9)+'. Giữ đủ hai trit cuối, sai số khôi phục bằng 0.'
+}
+$('value').oninput=illustrate;illustrate()
 function end(s,bad=false){
  active?.terminate();active=null
  if(url)URL.revokeObjectURL(url);url=null
@@ -44,8 +71,8 @@ function end(s,bad=false){
  $('status').textContent=s;$('status').className=bad?'bad':''
 }
 function clearAll(){
- end('Sẵn sàng kiểm tra.')
- rows=[];$('bars').textContent='';$('csv').hidden=true
+ ticket++;restored=null;$('verify').hidden=true;$('match').textContent='';end('Sẵn sàng kiểm tra.')
+ $('tip').textContent='Chọn dung lượng để tải gói.';rows=[];$('bars').textContent='';$('csv').hidden=true
  $('size').textContent=bytes(src?src.size:new Blob([$('input').value]).size)
 }
 function select(i){
@@ -71,7 +98,16 @@ function start(file,decode=false){
   if(w!==active)return
   if(d.text){$('status').textContent=d.text;return}
   if(d.error)return end(d.error,true)
-  if(d.done)return end(d.done)
+  if(d.done){
+   if(!decode&&rows.length){
+    let min=Math.min(...rows.map(r=>r.output))
+    Array.from($('bars').children).forEach((el,i)=>el.classList.toggle('low',rows[i].output===min))
+    let winners=rows.filter(r=>r.output===min).map(r=>r.version).join(', ')
+    $('tip').textContent='Nhỏ nhất trong lượt này · '+winners+' ('+bytes(min)+'). Chọn dung lượng để tải gói.'
+   }
+   return end(d.done)
+  }
+  if(decode){restored=d.blob;$('verify').hidden=false}
   let n=d.blob.size,line=document.createElement('div');line.className='score'
   line.innerHTML='<strong></strong><div class="meter"><div></div></div><button></button><small></small>'
   line.querySelector('strong').textContent=d.label
@@ -82,7 +118,7 @@ function start(file,decode=false){
   $('bars').append(line)
   rows.push({version:d.label,input:file.size,output:n,method:d.method,check:decode?'CRC32':'byte'})
   let scale=Math.max(1,file.size,...rows.map(r=>r.output))
-  Array.from($('bars').children).forEach((el,i)=>{let m=el.querySelector('.meter div');m.style.width=(rows[i].output*100/scale)+'%';m.style.background=rows[i].version==='V3.0'?'#07977e':'#617ca6'})
+  Array.from($('bars').children).forEach((el,i)=>{let m=el.querySelector('.meter div');m.style.width=(rows[i].output*100/scale)+'%';m.style.background=rows[i].version==='V3.1'?'#07977e':'#617ca6'})
   $('csv').hidden=false
  }
  w.postMessage({file,text:mode===0||mode===3,strict:$('strict').checked,refs:$('refs').checked,decode})
@@ -102,3 +138,21 @@ function loadFile(e){
 }
 $('file').onchange=$('arc').onchange=loadFile
 select(0);$('run').click()
+
+$('verify').onclick=()=>$('original').click()
+$('original').onchange=async e=>{
+ const a=e.target.files[0],b=restored
+ e.target.value=''
+ if(!a||!b)return
+ const id=++ticket,msg=$('match')
+ if(a.size!==b.size){msg.textContent='Khác kích thước · gốc '+bytes(a.size)+', khôi phục '+bytes(b.size);return}
+ try{
+  for(let i=0;i<a.size;i+=2097152){
+   let [x,y]=await Promise.all([a,b].map(f=>f.slice(i,i+2097152).arrayBuffer().then(v=>new Uint8Array(v))))
+   if(id!==ticket)return
+   for(let j=0;j<x.length;j++)if(x[j]!==y[j]){msg.textContent='Sai khác đầu tiên tại byte thứ '+fmt(i+j+1)+'.';return}
+   msg.textContent='Đã đối chiếu '+bytes(i+x.length)
+  }
+  msg.textContent='Đã đối chiếu đủ '+bytes(a.size)+' · Khớp từng byte với tệp gốc.'
+ }catch{if(id===ticket)msg.textContent='Không thể đọc tệp gốc. Hãy chọn lại tệp.'}
+}

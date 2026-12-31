@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trit Lab 3.0 · Kiểm chứng nén tam phân</title>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trit Lab 3.1 · Kiểm chứng nén tam phân</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#142338;font:16px/1.55 Arial,sans-serif}main,nav,.hero{width:min(1120px,92%);margin:auto}header{background:#08182c;color:white}nav,.flex,.bar,.tabs{display:flex;align-items:center;gap:12px}nav{height:70px;border-bottom:1px solid #ffffff24;gap:28px}nav strong{font-size:22px;letter-spacing:-1px;margin-right:auto}nav svg{width:34px;vertical-align:middle;margin-right:9px}a{color:inherit;text-decoration:none}nav a{font-size:15px;color:#d6e1f1}nav a:hover{color:#63efd2}.hero{position:relative;padding:46px 0 84px;isolation:isolate}canvas{position:absolute;right:0;top:0;width:46%;height:95%;z-index:-1}h1{font-size:clamp(34px,4.2vw,60px);line-height:1.12;letter-spacing:-.045em;margin:14px 0}h1 span,.tag{color:#61efd1}.tag,small,code{font:14px/1.6 monospace}.tag{letter-spacing:1.6px;font-weight:bold}.hero p{max-width:52%;margin:15px 0 0;color:#c5d2e3;font-size:17px}main{position:relative;margin-top:-43px;padding-bottom:60px}.panel{background:white;border:1px solid #dce3ed;border-radius:20px;box-shadow:0 8px 24px #1d385608;margin-bottom:22px;padding:28px}.tabs{gap:6px;border-bottom:1px solid #dde4ed;margin:-10px 0 22px}.tabs button{background:none;border:0;border-radius:0;padding:14px 18px;color:#53667d;border-bottom:3px solid transparent}.tabs button.active{border-color:#008772;color:#007462}.tabs svg,button svg{width:19px;height:19px;vertical-align:middle;margin-right:8px}button{border:1px solid #d6dfe8;background:white;border-radius:10px;color:#163350;padding:11px 15px;font:bold 15px/1.45 Arial;cursor:pointer}button:hover{background:#e8f7f5}button.primary{background:#087e70;color:white;border-color:transparent}.primary:hover{background:#06655c}.grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}.grid>div{min-width:0}.bar{justify-content:space-between}h2,h3{margin:0;letter-spacing:-.5px}h2{font-size:24px}h3{font-size:19px}.muted,small{color:#566b83;font-size:14px}textarea,#media{resize:vertical;display:block;width:100%;height:162px;border:1px solid #d5deea;background:#f7f9fc;border-radius:11px;padding:14px;font:16px/1.65 Arial;color:#233f5c;margin:14px 0;overflow:auto}#media{text-align:center;align-content:center}img,audio{max-width:100%;max-height:100px}button.link{padding:4px 0;color:#087569;background:none;border:0}#msg{color:#075d50;background:#dff8ef;padding:4px 10px;border-radius:7px;font-size:14px;font-weight:bold}#msg.warn{color:#93470d;background:#fff1d8}.meter{margin:13px 0;background:#edf1f7;height:11px;border-radius:10px;overflow:hidden}.meter div{background:#10b79c;height:100%;border-radius:10px}.meter .original{background:#476790}.stats{padding:12px 0;border-top:1px solid #e2e8ef}.stats b{font-size:24px;color:#007568}#result{padding-left:30px;border-left:1px solid #e0e6ef}.flex{flex-wrap:wrap}.foot{margin-top:20px;padding-top:15px;border-top:1px solid #dde4ed}.foot span{flex:1}table{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}td,th{padding:11px;text-align:right;border-bottom:1px solid #e3e9f0}td:first-child,th:first-child{text-align:left}th{color:#55677b;font-size:14px}.best{background:#e5fbf6;color:#056556;font-weight:bold}details{margin:14px 0}summary{cursor:pointer;font-weight:bold;color:#09665b}code{display:block;padding:15px;background:#eff4f9;border-radius:8px;overflow-wrap:anywhere}#proof{line-height:1.7}#proof h3{margin-top:20px}p{margin:10px 0}footer{color:#50647e;font-size:14px}button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}
 @media(max-width:800px){.grid{grid-template-columns:1fr;gap:24px}#result{border:0;border-top:1px solid #dde4ed;padding:20px 0 0}.panel{padding:18px}.tabs button{padding:12px 5px;flex:1}.tabs svg{display:block;margin:auto auto 5px}.tabs{gap:0}.hero{padding:32px 0 65px}.hero p{max-width:68%;font-size:15px}canvas{width:38%;right:-3%;top:15%}nav{gap:12px}nav a{font-size:14px}td,th{padding:8px 4px;font-size:14px}.flex{gap:7px}button{padding:10px;font-size:14px}.foot span{min-width:100%}}
@@ -8,9 +8,10 @@
 #lab .grid{gap:28px}#lab .grid>div{padding:4px 0}#input{height:145px;margin:10px 0 12px}#result{padding-left:24px!important}.options{font-size:14px;display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 15px}input[type=checkbox]{accent-color:#087e70}.score{display:grid;grid-template-columns:74px 1fr auto;gap:8px;align-items:center;margin:13px 0}.score button{padding:3px 5px;font-size:14px}.score .meter{margin:0}.score small{grid-column:2/4;font:13px Arial;color:#405a76;overflow-wrap:anywhere}.score strong{font-size:14px}#status{margin:10px 0;color:#006858;overflow-wrap:anywhere}.scroll{overflow:auto}.best{background:#dcf8ee}#bench table{min-width:650px}.sub{font-size:13px;color:#506179}.pick{display:block;padding:26px 12px;border:1px dashed #7699ac;text-align:center;background:#f5f9fb;cursor:pointer;border-radius:12px;overflow-wrap:anywhere}#bar{background:#f3f8fb;padding:9px 12px;border-radius:10px;margin:14px 0}#btns{margin-top:10px}progress{width:100%}#status.bad{color:#ab3020}#proof a{text-decoration:underline}#input{min-height:130px}
 @media(max-width:800px){#result{padding-left:0!important}.hero p{max-width:56%}}
 @media(max-width:540px){.hero p{max-width:100%}.hero h1{font-size:29px}nav{gap:8px}nav a{font-size:13px}nav svg{width:20px}.tag{font-size:11px}.tabs button{font-size:13px}.panel{padding:15px}.bar{flex-wrap:wrap}#bench table{min-width:588px}}
+#bench table{min-width:790px}#bench tbody td{padding-block:13px}#bench .sub{font-size:13px}#bench .bar{flex-wrap:wrap}.choice{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.choice button[aria-pressed=true]{background:#0d3453;color:white}#experiment{padding:20px;border-radius:14px;background:#0b223b;color:white;margin:18px 0}#experiment input{width:100%;accent-color:#5ce0c6;margin:16px 0}#experiment output{color:#65efd1;font-size:22px;font-weight:bold}#experiment code{background:#163654;color:white;font-size:16px}#trits{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}#trits b{display:inline-block;background:#254665;color:white;text-align:center;border-radius:6px;min-width:32px;padding:5px}#trits b:nth-last-child(-n+2){background:#65efd1;color:#102a40}#experiment p{font-size:14px;color:#d6e9f6}.score.low strong{color:#007965}.score.low button{border-color:#078676;background:#e5f9f3}#status{font-weight:600;font-size:15px}#tip{margin-top:16px}#bench .group td{background:#eef3fa;font-size:14px;font-weight:bold}#experiment label{display:flex;justify-content:space-between;align-items:center}#experiment h3{margin-top:0}#experiment small{color:#bed4e8}#trits b{font-family:monospace}@media(max-width:540px){#experiment{padding:14px}#trits{gap:3px}#trits b{min-width:20px;font-size:13px;padding:5px 1px}#experiment output{font-size:19px}.choice button{font-size:13px}}
 </style>
-<header><nav><strong><svg viewBox="0 0 36 36" fill="none" stroke="#60ebd1" stroke-width="2.5"><ellipse cx="18" cy="18" rx="16" ry="8" transform="rotate(-33 18 18)"/><ellipse cx="18" cy="18" rx="16" ry="8" transform="rotate(33 18 18)"/><circle cx="18" cy="18" r="2" fill="#60ebd1"/></svg>Trit Lab 3.0</strong><a href="#lab">Thử nén</a><a href="#bench">So sánh</a><a href="#proof">Chứng minh</a></nav>
-<div class="hero"><div class="tag">CVNSS 4.0 &nbsp; / &nbsp; 3 TẦNG VÒNG · 100 MB</div><h1>Nén dữ liệu bằng<br><span>tam phân cân bằng</span></h1><p>So sánh ba phiên bản Trit Lab với ZIP và 7-Zip. Nén, giải nén và kiểm tra từng byte ngay trên thiết bị.</p><canvas width="1100" height="680" aria-label="Vòng trit gồm ba ký hiệu −1, 0, +1"></canvas></div></header>
+<header><nav><strong><svg viewBox="0 0 36 36" fill="none" stroke="#60ebd1" stroke-width="2.5"><ellipse cx="18" cy="18" rx="16" ry="8" transform="rotate(-33 18 18)"/><ellipse cx="18" cy="18" rx="16" ry="8" transform="rotate(33 18 18)"/><circle cx="18" cy="18" r="2" fill="#60ebd1"/></svg>Trit Lab 3.1</strong><a href="#lab">Thử nén</a><a href="#bench">So sánh</a><a href="#proof">Chứng minh</a></nav>
+<div class="hero"><div class="tag">CVNSS 4.0 &nbsp; / &nbsp; 3 TẦNG VÒNG · 100 MB</div><h1>Nén dữ liệu bằng<br><span>tam phân cân bằng</span></h1><p>Thử ba phiên bản Trit Lab, ZIP và 7-Zip trên cùng dữ liệu. Mô hình tự học từ những byte vừa đọc và kiểm tra kết quả ngay trên thiết bị.</p><canvas width="1100" height="680" aria-label="Vòng trit gồm ba ký hiệu −1, 0, +1"></canvas></div></header>
 <main>
 <section class="panel" id="lab"><div class="tabs" id="tabs"></div>
 <div class="grid"><div>
@@ -19,26 +20,35 @@
 <label hidden class="pick" id="filelabel" for="file">Chọn tệp trên máy</label>
 <input type="file" id="file" hidden><input type="file" id="arc" hidden accept=".tri3,.tri">
 <div class="bar"><small id="size"></small><button class="link" id="reset">Đặt lại</button></div>
-<div class="options"><label><input type="checkbox" id="refs" checked> So sánh ZIP và 7-Zip</label><label><input type="checkbox" id="strict"> Tắt DEFLATE trong V3</label></div>
+<div class="options"><label><input type="checkbox" id="refs" checked> So sánh ZIP và 7-Zip</label><label><input type="checkbox" id="strict"> Tắt DEFLATE trong V3.1</label></div>
 <div class="flex" id="btns"><button class="primary" id="run">Nén và kiểm tra</button><button id="unzip">Giải nén .tri3 / .tri</button><button id="stop" hidden>Dừng</button></div>
 </div><div id="result">
 <div class="bar"><h3>Kết quả trên máy</h3><button id="csv" class="link" hidden>Tải CSV</button></div>
 <div id="status" role="status"></div><progress hidden id="progress"></progress><div id="bars"></div>
-<p class="muted" id="tip">Chọn dung lượng trong bảng kết quả để tải gói tương ứng.</p>
+<button id="verify" hidden>Đối chiếu với tệp gốc</button><input id="original" type="file" hidden><p id="match" role="status" class="muted"></p><p class="muted" id="tip">Chọn dung lượng để tải gói.</p>
 </div></div>
 <div class="foot muted">V3 nhận tối đa 100.000.000 byte, xử lý từng khối 2 MiB. V1 và V2 giữ giới hạn 4 MiB. Với tệp lớn, ZIP và 7-Zip cần thêm bộ nhớ. Có thể bỏ chọn hai phép đo này.</div>
 </section>
 <section class="panel" id="bench"><div class="bar"><h2>Kết quả trên dữ liệu thực</h2><button class="link" id="report">Tải kết quả CSV</button></div>
-<p class="muted">Số byte đã đo bằng Node.js, gồm cả phần đầu gói. Màu xanh đánh dấu gói nhỏ nhất mỗi hàng. Cả 25 lần giải nén đều khớp từng byte.</p>
-<div class="scroll"><table><thead><tr><th>Mẫu thử</th><th>Gốc</th><th>V1.0</th><th>V2.0</th><th>V3.0</th><th>ZIP</th><th>7-Zip</th></tr></thead><tbody id="measured"></tbody></table></div>
-<p class="muted">Ảnh BMP được giải mã từ cùng ảnh JPEG. Hai hàng này thể hiện ảnh hưởng của định dạng lưu. Kết quả V3 trong bảng dùng chế độ tự chọn có DEFLATE.</p>
-<details><summary>Nguồn mẫu và phương pháp</summary><p>Văn bản trích từ tài liệu tiếng Việt Chung-minh-KOLM.pdf. Lời nói lấy từ sample_001.wav của PhoASR, PCM16 mono 44,1 kHz, 12,17 giây. Ảnh grace_hopper.jpg và bảng giá lịch sử msft.csv là dữ liệu mẫu Matplotlib.</p><p>7-Zip 24.09 tạo ZIP Deflate và 7z LZMA2, mức 5, một luồng, cùng tên nội bộ data. V1 và V2 dùng mã gốc. Mỗi bộ nén nhận cùng một dãy byte. CSV đi kèm ghi SHA-256 từng tệp. Đây là số liệu lưu sẵn, tách riêng với phép thử trên máy ở đầu trang.</p></details>
+<p class="muted">Dung lượng tính bằng byte, gồm cả đầu gói. Màu xanh đánh dấu gói nhỏ nhất. Kết quả lưu sẵn được đo bằng Node.js và tách riêng với phép thử trên máy ở trên.</p>
+<div class="choice"><button id="auto" aria-pressed="true">V3.1 tự chọn</button><button id="only" aria-pressed="false">V3.1 tắt DEFLATE</button></div><p id="tally"></p>
+<div class="scroll"><table><thead><tr><th>Mẫu thử</th><th>Gốc</th><th>V1.0</th><th>V2.0</th><th>V3.0</th><th>V3.1</th><th>ZIP</th><th>7-Zip</th></tr></thead><tbody id="measured"></tbody></table></div>
+<p class="muted">Mỗi cặp JPEG và BMP dùng chung một ảnh. V3.0 là mốc so sánh trước khi nâng cấp. Hai chế độ của V3.1 đều có thể lưu nguyên nếu không tìm được gói nhỏ hơn.</p>
+<details><summary>Nguồn mẫu và phương pháp</summary><p>Văn bản trích từ tài liệu tiếng Việt Chung-minh-KOLM.pdf. Lời nói lấy từ sample_001.wav của PhoASR, PCM16 mono 44,1 kHz, 12,17 giây. Ảnh grace_hopper.jpg và bảng giá lịch sử msft.csv là dữ liệu mẫu Matplotlib.</p><p>Năm tệp bổ sung gồm bản chép lời và sample_002.wav của PhoASR, flower.jpg của scikit-learn cùng phiên bản BMP và Stocks.csv của Matplotlib. 7-Zip 24.09 tạo ZIP Deflate và 7z LZMA2, mức 5, một luồng, cùng tên nội bộ data. V1 và V2 dùng mã gốc. Mỗi bộ nén nhận cùng một dãy byte. CSV đi kèm ghi SHA-256 từng tệp. Đây là số liệu lưu sẵn, tách riêng với phép thử trên máy ở đầu trang.</p></details>
 </section>
-<section class="panel" id="proof"><h2>Cách V3 khôi phục dữ liệu</h2>
-<h3>1. Trị số tam phân và bộ đệm</h3><p>Các trit −1, 0, +1 biểu diễn số nguyên có dấu. Khi ghi, cộng 1 cho từng trit và lưu năm chữ số cơ số 3 trong một byte. Phần đệm được loại theo số trit trong đầu khối. Lõi CVNSS4.0 dùng CVNSS.js 5.1.0-embed và loại mọi chuyển đổi UTF-8 không khôi phục đúng từng byte.</p>
+<section class="panel" id="proof"><h2>Vì sao lượng tử hóa vẫn giữ đủ dữ liệu?</h2>
+<p>Với một sai số dự đoán nguyên x, ta chia cho 9, làm tròn về số nguyên gần nhất q rồi giữ cả phần dư r. Hai trit cuối mã hóa r từ −4 đến +4. Kéo thanh bên dưới để xem cách khôi phục x.</p>
+<div id="experiment"><label for="value">Sai số dự đoán x <output id="current"></output></label>
+<input id="value" type="range" min="-32768" max="32767" step="1" value="-137"><div id="trits"></div>
+<small>9 trit của q và 2 trit màu xanh của r</small><code id="math"></code><p id="explain"></p></div>
+<p>Với mọi số nguyên x, đặt q = ⌊(x + 4) / 9⌋ và r = x − 9q. Vì −4 ≤ r ≤ 4, mỗi x có đúng một cặp (q, r). Bộ mã đọc các trit từ cao xuống thấp và giữ cả phần dư. Nếu bỏ phần dư, nhiều số sẽ cho cùng kết quả.</p>
+<h2>Cách V3.1 khôi phục dữ liệu</h2>
+<h3>1. Trị số tam phân và bộ đệm</h3><p>Các trit −1, 0, +1 biểu diễn số nguyên có dấu. Trong chế độ vòng kế thừa, cộng 1 cho từng trit và lưu năm chữ số cơ số 3 trong một byte. Phần đệm được loại theo số trit trong đầu khối. Lõi CVNSS4.0 dùng CVNSS.js 5.1.0-embed và loại mọi chuyển đổi UTF-8 không khôi phục đúng từng byte.</p>
 <div class="summary"><div>Vòng L1<b>81 B</b>4 trit</div><div>Vòng L2<b>6.561 B</b>8 trit</div><div>Vòng L3<b>59.049 B</b>10 trit</div></div>
 <p>Sau i byte đúng, mỗi vòng dài N giữ tối đa N byte cuối. Với khoảng lùi d hợp lệ, đọc ô (i − d) mod N, rồi ghi byte mới vào ô i mod N trên cả ba vòng. Bất biến này đúng từ vòng rỗng và được giữ sau từng lần ghi, kể cả khi đoạn chép chồng lấn.</p>
-<h3>2. Chọn phương án cho từng khối</h3><p>V3 thử bộ mã trit của V2, lưu nguyên, rồi có thể thử DEFLATE trên dữ liệu gốc, CVNSS, luồng TRI2 hoặc dữ liệu đã lấy sai phân. Phép sai phân byte được đảo bằng cộng modulo 256. Với từ 16 bit, cộng dồn theo modulo 65.536 một hoặc hai lượt. Với BMP, bộ đọc cộng lại kênh màu đã trừ. Đảo các bước theo thứ tự ngược sẽ khôi phục dữ liệu.</p>
+<h3>2. Học xác suất từng trit</h3><p>Với văn bản, mô hình kết hợp thống kê từ 0 đến 4 byte trước và các trit đã biết của byte hiện tại. Với PCM16, dự đoán mẫu tiếp theo từ hai mẫu trước. Với BMP 24 bit, dự đoán theo các điểm ảnh lân cận sau khi trừ kênh xanh lục. Với CSV hình chữ nhật, thử chuyển hàng thành cột và chỉ giữ khi đảo lại khớp từng byte.</p>
+<p>Mã số học chia khoảng thành ba miền theo xác suất của −1, 0, +1. Bộ đọc và bộ ghi bắt đầu cùng trạng thái. Sau mỗi trit, cả hai cập nhật cùng bộ đếm từ dữ liệu đã biết. Bởi vậy cả hai có cùng cách chia cho trit kế tiếp. Các chế độ này không cần mô hình tải từ máy chủ.</p>
+<h3>3. Chọn phương án cho từng khối</h3><p>V3.1 so sánh các phương án mới với bộ mã trit của V2, lưu nguyên, rồi có thể thử DEFLATE trên dữ liệu gốc, CVNSS, luồng TRI2 hoặc dữ liệu đã lấy sai phân. Phép sai phân byte được đảo bằng cộng modulo 256. Với từ 16 bit, cộng dồn theo modulo 65.536 một hoặc hai lượt. Với BMP, bộ đọc cộng lại kênh màu đã trừ. Đảo các bước theo thứ tự ngược sẽ khôi phục dữ liệu.</p>
 <code>L = 12 + Σ (4 + 21 + |Dᵢ|) byte</code>
 <p>Mỗi lần chọn gói đều có bước giải mã và đối chiếu. Kích thước được tính trên toàn gói. Chỉ khi L nhỏ hơn số byte gốc mới tiết kiệm dung lượng. Khi mở một gói độc lập, CRC-32 giúp phát hiện lỗi và không thay thế đối chiếu với bản gốc.</p>
 <details><summary>Giấy phép và thành phần</summary><p>CVNSS.js · MIT. 7-Zip 24.09 · Igor Pavlov · LGPL và điều khoản unRAR. <a href="https://github.com/use-strict/7z-wasm">Mã nguồn 7z-wasm</a> · <a href="https://www.7-zip.org/">7-Zip</a>.</p><pre style="white-space:pre-wrap">  7-Zip
@@ -139,7 +149,7 @@
 
 
                                             Alexander L. Roshal</pre></details>
-</section><footer>Trit Lab 3.0 · CVNSS4.0 · TRI1 / TRI2 / TLB3</footer>
+</section><footer>Trit Lab 3.1 · CVNSS4.0 · TRI1 / TRI2 / TLB3</footer>
 </main><script id="worker" type="text/plain">/*
  * CVNSS Bijective Codec — Single-File Embeddable Edition
  * Version: 5.1.0-embed
@@ -964,10 +974,135 @@ function trial2(a,text){
 }
 
 ;
+// Adaptive arithmetic coding over a balanced ternary alphabet.
+// All interval products are exact integers below 2^53.
+function ternaryCoder(input,cap){
+ const Q=268435456,H=2*Q,F=4*Q
+ let lo=0,hi=F-1,code=0,pos=0,pending=0
+ const out=input?null:new Uint8Array(cap)
+ function bit(){check(pos<input.length*8+30);return (input[pos>>3]>>(7-(pos++&7)))&1}
+ function write(v){
+  if(pos>=out.length*8)throw tooBig31
+  out[pos>>3]|=v<<(7-(pos++&7))
+ }
+ function send(v){write(v);while(pending){write(1-v);pending--}}
+ if(input)for(let i=0;i<30;i++)code=code*2+bit()
+ function symbol(t,a,b,c){
+  let total=a+b+c,range=hi-lo+1
+  let left=lo+Math.floor(range*a/total),right=lo+Math.floor(range*(a+b)/total)
+  if(input)t=code<left?-1:code<right?0:1
+  if(t<0)hi=left-1
+  else if(!t){lo=left;hi=right-1}
+  else lo=right
+  for(;;){
+   let off
+   if(hi<H){off=0;if(!input)send(0)}
+   else if(lo>=H){off=H;if(!input)send(1)}
+   else if(lo>=Q&&hi<3*Q){off=Q;if(!input)pending++}
+   else break
+   lo=2*(lo-off);hi=2*(hi-off)+1
+   if(input)code=2*(code-off)+bit()
+  }
+  return t
+ }
+ return {symbol,finish(){pending++;send(lo<Q?0:1);return out.slice(0,Math.ceil(pos/8))}}
+}
+const tooBig31=Symbol('candidate exceeds best')
+function learn31(counts,j,trit){
+ if(++counts[j+trit+1]>=2048){counts[j]>>=1;counts[j+1]>>=1;counts[j+2]>>=1}
+}
+// Quantization by powers of three, with all remainder trits retained.
+// The last two digits form a remainder in [-4,4], i.e. x = 9q + r.
+function signal31(src,n,op,input,cap,stride=0){
+ const audio=op===16,k=audio?11:6
+ const ac=ternaryCoder(input,cap),stats=new Uint16Array(3*32*12*6*3)
+ const result=new Uint8Array(n),energy=[1,1,1]
+ const view=new DataView(result.buffer),raw=src&&new DataView(src.buffer,src.byteOffset,n)
+ let x1=0,x2=0
+ for(let i=0;i<n;){
+  let wide=audio&&i+1<n,channel=audio?0:i%3
+  let pred,ctx
+  if(audio){
+   pred=2*x1-x2
+   ctx=31-Math.clz32(energy[0]+1)
+  }else{
+   let l=i>=3?result[i-3]:0,u=i>=stride?result[i-stride]:0,d=i>=stride+3?result[i-stride-3]:0
+   pred=Math.max(Math.min(l,u),Math.min(Math.max(l,u),l+u-d))
+   let gradient=Math.abs(l-d)+Math.abs(u-d)
+   ctx=31-Math.clz32(1+gradient+(energy[channel]>>3))
+  }
+  let value=input?0:wide?raw.getUint16(i,true):src[i]
+  let diff=wide?(value-pred)<<16>>16:(value-pred)<<24>>24
+  let z=0,power=wide?59049:243,tail=0
+  for(let j=0;j<(wide?k:6);j++,power/=3){
+   let index=(((channel*32+ctx)*12+j)*6+tail)*3
+   let t=input?0:Math.floor((diff+(power-1)/2)/power)
+   t=ac.symbol(t,2*stats[index]+1,2*stats[index+1]+1,2*stats[index+2]+1)
+   learn31(stats,index,t)
+   diff-=t*power;z=z*3+t
+   tail=z===0?0:z===1?1:z===-1?2:z>1?3:4
+  }
+  check(wide?z>=-32768&&z<=32767:z>=-128&&z<=127)
+  energy[channel]+=Math.abs(z)-(energy[channel]>>3)
+  if(wide){view.setUint16(i,z+pred,true);x2=x1;x1=view.getUint16(i,true);i+=2}
+  else result[i++]=z+pred
+ }
+ return input?result:ac.finish()
+}
+// Context mixing. Probability at each prefix backs off to shorter histories.
+// The hash table stores counts only. Collisions affect length, never reconstruction.
+function text31(src,n,input,cap){
+ const ac=ternaryCoder(input,cap),out=new Uint8Array(n)
+ const counts=new Uint16Array(3*524288),keys=new Int32Array(5)
+ let h=0
+ for(let i=0;i<n;i++){
+  let node=1,x=input?0:(src[i]<<24>>24),value=0
+  for(let power=243;power;power=Math.floor(power/3)){
+   let a=1,b=1,c=1
+   for(let j=0;j<=4;j++){
+    let mask=j===4?-1:(1<<(8*j))-1
+    let hash=Math.imul((h&mask)^Math.imul(node+512*j,0x9e3779b1),0x85ebca6b)
+    let ix=keys[j]=((hash^(hash>>>16))&524287)*3
+    let l=counts[ix],m=counts[ix+1],r=counts[ix+2]
+    if(!l&&!m&&!r)continue
+    let weight=j?10:3,total=a+b+c
+    a=Math.max(1,Math.round(a*32/total))+weight*l
+    b=Math.max(1,Math.round(b*32/total))+weight*m
+    c=Math.max(1,Math.round(c*32/total))+weight*r
+   }
+   let t=input?0:Math.floor((x+(power-1)/2)/power)
+   t=ac.symbol(t,a,b,c)
+   for(let j=0;j<=4;j++)learn31(counts,keys[j],t)
+   x-=t*power;value=value*3+t;node=node*3+t+1
+  }
+  check(value>=-128&&value<=127)
+  out[i]=value;h=(h<<8)|out[i]
+ }
+ return input?out:ac.finish()
+}
+function stride31(a){
+ if(a.length<54||a[0]!==66||a[1]!==77)return 0
+ const v=new DataView(a.buffer,a.byteOffset,a.length),width=v.getUint32(18,true)
+ return width>0&&width<=600000&&v.getUint16(28,true)===24&&v.getUint32(30,true)===0?Math.ceil(width*3/4)*4:0
+}
+// Rectangular unquoted CSV. Transpose the delimiter-separated grid twice.
+// Treat CR as part of a field so LF and CRLF survive unchanged.
+function transpose31(a){
+ let s=utf(a),trailing=s.endsWith('\n')
+ if(trailing)s=s.slice(0,-1)
+ let fields=0
+ for(let i=0;i<s.length;i++)if((s[i]===','||s[i]==='\n')&&++fields>300000)return null
+ let rows=s.split('\n').map(row=>row.split(',')),width=rows[0].length
+ if(width<2||rows.length<2||rows.some(r=>r.length!==width))return null
+ let t=Array.from({length:width},(_,i)=>rows.map(r=>r[i]).join(',')).join('\n')
+ return enc.encode(t+(trailing?'\n':''))
+}
+
+;
 /* TRI3 container: fixed 2 MiB blocks. A record is a TRI2-compatible
-   header (version 3) and payload. Modes 8+ use raw DEFLATE. */
+   header (version 3) and payload. Modes 8–14 use raw DEFLATE. Modes 15–19 code balanced trits. */
 const MAX3=100000000, BLOCK3=2097152
-const ops3=[...names2,'DEFLATE','CVNSS + DEFLATE','PCM16 + DEFLATE','TRI2 + DEFLATE','PCM16 bậc 2 + DEFLATE','RGB + DEFLATE','RGB + sai phân 3 + DEFLATE']
+const ops3=[...names2,'DEFLATE','CVNSS + DEFLATE','PCM16 + DEFLATE','TRI2 + DEFLATE','PCM16 bậc 2 + DEFLATE','RGB + DEFLATE','RGB + sai phân 3 + DEFLATE','Trit · ngữ cảnh','Trit · PCM16','Trit · dự đoán ảnh','Trit · cột CSV','CVNSS + trit ngữ cảnh']
 async function stream3(a,unpack=false,max=BLOCK3*3){
  const stream=unpack?new DecompressionStream('deflate-raw'):new CompressionStream('deflate-raw')
  const reader=new Blob([a]).stream().pipeThrough(stream).getReader()
@@ -1001,6 +1136,22 @@ async function readRecord(b){
  check(len<=BLOCK3&&op<ops3.length)
  if(op<=7){let q=b.slice();q[3]=50;return restore2(q)}
  check(m<=2*BLOCK3+21&&v.getUint32(12)===0)
+ if(op>=15){
+  const payload=b.subarray(21)
+  check(payload.length>0)
+  let x
+  if(op===16||op===17){
+   check(op===16?m===0:m>=4&&m<=1800000)
+   x=signal31(null,len,op,payload,0,m)
+   if(op===17)x=rgb3(x,true)
+  }else{
+   check(op===19?m<=BLOCK3*2:m===len)
+   x=text31(null,m,payload)
+   if(op===18)x=transpose31(x)
+   if(op===19)x=enc.encode(CVNSS.decodeStrict(utf(x)))
+  }
+  check(x&&x.length===len&&crc(x)===v.getUint32(16));return x
+ }
  let x=await stream3(b.subarray(21),true,m);check(x.length===m)
  if(op===9)x=enc.encode(CVNSS.decodeStrict(utf(x)))
  if(op===10||op===12)x=pcm(x,true)
@@ -1010,42 +1161,65 @@ async function readRecord(b){
  if(op===13||op===14)x=rgb3(x,true)
  check(x.length===len&&crc(x)===v.getUint32(16));return x
 }
-async function record3(a,text,strict,baseline){
+async function record3(a,text,strict,baseline,profile={},legacy=false){
  const old=baseline||trial2(a,text).best
  let best=old.slice();best[3]=51
  const sum=crc(a)
- async function offer(op,x){
-  let y=await stream3(x)
+ async function offer(op,x,stride=0){
+  let y
+  try{
+   let cap=best.length-22
+   if(cap<1)return
+   if(op===16||op===17)y=signal31(x,x.length,op,null,cap,stride)
+   else if(op>=15)y=text31(x,x.length,null,cap)
+   else y=await stream3(x)
+  }catch(e){if(e===tooBig31)return;throw e}
   if(y.length+21>=best.length)return
   let b=new Uint8Array(21+y.length),v=new DataView(b.buffer)
-  b.set(enc.encode('TRI3'));v.setUint32(4,a.length);v.setUint32(8,x.length);v.setUint32(16,sum)
+  b.set(enc.encode('TRI3'));v.setUint32(4,a.length);v.setUint32(8,op===16||op===17?stride:x.length);v.setUint32(16,sum)
   b[20]=op;b.set(y,21)
   check(eq(await readRecord(b),a));best=b
+ }
+ let cv
+ if(text){
+  try{let s=CVNSS.encodeStrict(utf(a)),x=enc.encode(s)
+   if(x.length<=2*BLOCK3&&eq(enc.encode(CVNSS.decodeStrict(s)),a))cv=x
+  }catch{}
  }
  if(!strict&&typeof CompressionStream!=='undefined'){
   await offer(8,a)
   if(old[20])await offer(11,old)
   if(text){
-   let x
-   try{let s=CVNSS.encodeStrict(utf(a));if(enc.encode(s).length<=2*BLOCK3&&eq(enc.encode(CVNSS.decodeStrict(s)),a))x=enc.encode(s)}catch{}
-   if(x)await offer(9,x)
+   if(cv)await offer(9,cv)
   }else{
    if(a[0]===66&&a[1]===77){let rgb=rgb3(a);await offer(13,rgb);await offer(14,delta(rgb,3))}
    await offer(10,pcm(a));await offer(12,pcm(second3(a)))
   }
  }
+ if(!legacy&&a.length>=16){
+  if(text){
+   await offer(15,a)
+   if(cv)await offer(19,cv)
+   let cols
+   try{let t=transpose31(a);if(t&&eq(a,transpose31(t)||[]))cols=t}catch{}
+   if(cols)await offer(18,cols)
+  }else if(profile.stride)await offer(17,rgb3(a),profile.stride)
+  else if(profile.pcm)await offer(16,a)
+ }
  check(eq(await readRecord(best),a));return best
 }
 // File/Blob interface lets a Worker process one block at a time.
-async function encode3(file,text=false,strict=false,progress=()=>{},baseline){
+async function encode3(file,text=false,strict=false,progress=()=>{},baseline,legacy=false){
  check(file.size<=MAX3)
  let header=new Uint8Array(12),view=new DataView(header.buffer)
  header.set(enc.encode('TLB3'));view.setUint32(4,file.size)
+ let lead=new Uint8Array(await file.slice(0,64).arrayBuffer())
+ const profile={stride:stride31(lead),pcm:lead.length>=36&&String.fromCharCode(...lead.slice(0,4))==='RIFF'&&String.fromCharCode(...lead.slice(8,12))==='WAVE'&&lead[34]===16}
  let parts=[header],modes=[],hash=-1
  for(let i=0;i<file.size;i+=BLOCK3){
   let a=new Uint8Array(await file.slice(i,i+BLOCK3).arrayBuffer())
   for(let v of a)hash=lut[(hash^v)&255]^(hash>>>8)
-  let b=await record3(a,text,strict,file.size<=BLOCK3?baseline:null)
+  let b=await record3(a,text,strict,file.size<=BLOCK3?baseline:null,profile,legacy)
   let size=new Uint8Array(4);new DataView(size.buffer).setUint32(0,b.length)
   parts.push(size,new Blob([b]));modes.push(b[20]);progress(i+a.length,file.size)
  }
@@ -1110,7 +1284,7 @@ if (typeof exports === 'object' && typeof module === 'object') {
   define([], () => SevenZip);
 
 ;
-if(typeof encode3==='undefined')importScripts('CVNSS.js','core.js','balanced.js','tri3.js','seven.js')
+if(typeof encode3==='undefined')importScripts('CVNSS.js','core.js','balanced.js','ternary.js','tri3.js','seven.js')
 const status=text=>postMessage({text})
 function row(label,blob,method,suffix){postMessage({label,blob,method,suffix})}
 async function create7(){
@@ -1146,7 +1320,7 @@ onmessage=async({data:{file,text,strict,refs,decode}})=>{
   status('Đang nén V3…')
   let r=await encode3(file,text,strict,(i,n)=>status('Đang nén V3 · '+Math.floor(i*100/n)+'%'),q)
   status('Đối chiếu V3 từng byte…');await decode3(r.blob,file)
-  row('V3.0',r.blob,[...new Set(r.modes.map(m=>ops3[m]))].join(' / ')||'Rỗng','.tri3')
+  row('V3.1',r.blob,[...new Set(r.modes.map(m=>ops3[m]))].join(' / ')||'Rỗng','.tri3')
   if(refs){
    a??=new Uint8Array(await file.arrayBuffer())
    for(let fmt of ['zip','7z']){
@@ -1165,10 +1339,12 @@ self.wasm64='AGFzbQEAAAAB4QM8YAF/AX9gA39/fwF/YAJ/fwF/YAR/f39/AX9gAn9/AGABfwBgBH9
     "bytes": 6732,
     "v1": 5183,
     "v2": 4585,
-    "v3": 3176,
+    "v30": 3176,
+    "v3": 2837,
+    "noDeflate": 2837,
     "zip": 3150,
     "seven": 3097,
-    "mode": "DEFLATE",
+    "mode": "Trit · ngữ cảnh",
     "exact": true,
     "sha256": "6f4fb9b3107d9d2c414999bc8ddcf83e3282069e61e023f2c074e82638ed803d"
   },
@@ -1177,10 +1353,12 @@ self.wasm64='AGFzbQEAAAAB4QM8YAF/AX9gA39/fwF/YAJ/fwF/YAR/f39/AX9gAn9/AGABfwBgBH9
     "bytes": 1073084,
     "v1": 1052450,
     "v2": 645715,
-    "v3": 491999,
+    "v30": 491999,
+    "v3": 396597,
+    "noDeflate": 396597,
     "zip": 796203,
     "seven": 626923,
-    "mode": "PCM16 bậc 2 + DEFLATE",
+    "mode": "Trit · PCM16",
     "exact": true,
     "sha256": "14e61672f2938219fa2f53bb9051c039310ac81ab635ba1571d80b36322cd7db"
   },
@@ -1189,7 +1367,9 @@ self.wasm64='AGFzbQEAAAAB4QM8YAF/AX9gA39/fwF/YAJ/fwF/YAR/f39/AX9gAn9/AGABfwBgBH9
     "bytes": 61306,
     "v1": 61327,
     "v2": 61327,
+    "v30": 61167,
     "v3": 61167,
+    "noDeflate": 61343,
     "zip": 61349,
     "seven": 61415,
     "mode": "DEFLATE",
@@ -1201,10 +1381,12 @@ self.wasm64='AGFzbQEAAAAB4QM8YAF/AX9gA39/fwF/YAJ/fwF/YAR/f39/AX9gAn9/AGABfwBgBH9
     "bytes": 921654,
     "v1": 790228,
     "v2": 673760,
-    "v3": 416421,
+    "v30": 416421,
+    "v3": 229263,
+    "noDeflate": 229263,
     "zip": 590013,
     "seven": 512417,
-    "mode": "RGB + sai phân 3 + DEFLATE",
+    "mode": "Trit · dự đoán ảnh",
     "exact": true,
     "sha256": "2b1f9b76d630aef0dcf569d93069fd9eb339198e398b13550928254477d168af"
   },
@@ -1213,12 +1395,84 @@ self.wasm64='AGFzbQEAAAAB4QM8YAF/AX9gA39/fwF/YAJ/fwF/YAR/f39/AX9gAn9/AGABfwBgBH9
     "bytes": 3211,
     "v1": 2468,
     "v2": 2026,
-    "v3": 1186,
+    "v30": 1186,
+    "v3": 1071,
+    "noDeflate": 1071,
     "zip": 1270,
     "seven": 1099,
-    "mode": "DEFLATE",
+    "mode": "Trit · cột CSV",
     "exact": true,
     "sha256": "180aca6f43b70e029946c29d25fea55f7acc49ff8f09e908881a0b35d805ecc9"
+  },
+  {
+    "file": "transcript.txt",
+    "bytes": 2888,
+    "v1": 2324,
+    "v2": 2102,
+    "v30": 1436,
+    "v3": 1200,
+    "noDeflate": 1200,
+    "zip": 1462,
+    "seven": 1485,
+    "mode": "Trit · ngữ cảnh",
+    "exact": true,
+    "sha256": "aef3eb500f1d405797ac8cd9db812d577616727e6c7e1c28b006cc611972a07b"
+  },
+  {
+    "file": "second.wav",
+    "bytes": 69884,
+    "v1": 69905,
+    "v2": 54513,
+    "v30": 44647,
+    "v3": 38548,
+    "noDeflate": 38548,
+    "zip": 59660,
+    "seven": 53636,
+    "mode": "Trit · PCM16",
+    "exact": true,
+    "sha256": "f53f2cea2abb361b0004d993c2b588fcb3ed7f4ad4c16b6cab600811f889afea"
+  },
+  {
+    "file": "flower.jpg",
+    "bytes": 142987,
+    "v1": 143008,
+    "v2": 143008,
+    "v30": 135838,
+    "v3": 135838,
+    "noDeflate": 143024,
+    "zip": 135927,
+    "seven": 135698,
+    "mode": "DEFLATE",
+    "exact": true,
+    "sha256": "a77f6ec41e353afdf8bdff2ea981b2955535d8d83294f8cfa49cf4e423dd5638"
+  },
+  {
+    "file": "flower.bmp",
+    "bytes": 819894,
+    "v1": 778472,
+    "v2": 524037,
+    "v30": 370370,
+    "v3": 286437,
+    "noDeflate": 286437,
+    "zip": 496742,
+    "seven": 406181,
+    "mode": "Trit · dự đoán ảnh",
+    "exact": true,
+    "sha256": "60d1f648c73ce8a48c46b089af6f2be4aef2622ca2f977ef87dbfc8704b4f183"
+  },
+  {
+    "file": "Stocks.csv",
+    "bytes": 67924,
+    "v1": 62081,
+    "v2": 39688,
+    "v30": 26363,
+    "v3": 26363,
+    "noDeflate": 28100,
+    "zip": 26460,
+    "seven": 24234,
+    "mode": "DEFLATE",
+    "exact": true,
+    "sha256": "ef6f3bf1a64d5c6c5de702ef154c3fae78fe9df83882ab6bb9c6638bec3cdf47"
   }
 ]
 </script><script>const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('vi-VN'),bytes=n=>fmt(n)+' B'
@@ -1241,7 +1495,7 @@ function orbit(){
  }
 }
 orbit()
-let mode=0,src,best,nameOut,url,ticket=0
+let mode=0,src,restored,url,ticket=0
 const titles=['Văn bản','Giọng nói','Hình ảnh','Dãy số'],icons=['M3 7V4H21V7M12 4V20M8 20H16','M3 10V14M7 6V18M12 2V22M17 6V18M21 10V14','M3 3H21V21H3ZM3 17L9 11L13 15L17 10L21 14M8 7H9','M10 3L6 21M18 3L14 21M4 9H21M3 15H20']
 titles.forEach((t,i)=>{let b=document.createElement('button');b.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="'+icons[i]+'"/></svg>'+t;b.onclick=()=>select(i);$('tabs').append(b)})
 let active,rows=[]
@@ -1252,13 +1506,40 @@ function csv(data,name){
  const lines=[Object.keys(data[0]),...data.map(r=>Object.values(r))]
  download(new Blob(['\ufeff'+lines.map(line=>line.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}),name+'.csv')
 }
-const titles2=['Văn bản Việt','Giọng nói Việt','Ảnh JPEG','Ảnh BMP','Giá cổ phiếu CSV']
-results.forEach((r,i)=>{
- let tr=document.createElement('tr'),nums=[r.v1,r.v2,r.v3,r.zip,r.seven]
- tr.innerHTML='<td>'+titles2[i]+'<div class="sub">'+r.mode+'</div></td><td>'+fmt(r.bytes)+'</td>'+nums.map(n=>'<td class="'+(n===Math.min(...nums)?'best':'')+'">'+fmt(n)+'</td>').join('')
- $('measured').append(tr)
-})
-$('report').onclick=()=>csv(results,'Trit-Lab-3.0')
+const titles2=['Văn bản Việt','Giọng nói Việt','Ảnh JPEG','Ảnh BMP','Giá cổ phiếu CSV','Bản chép lời','Giọng nói thứ hai','Hoa · JPEG','Hoa · BMP','Stocks.csv']
+function compare31(strict){
+ $('measured').textContent=''
+ $('only').setAttribute('aria-pressed',strict);$('auto').setAttribute('aria-pressed',!strict)
+ let wins=0,loss=0
+ results.forEach((r,i)=>{
+  if(i%5===0){
+   let group=document.createElement('tr');group.className='group'
+   group.innerHTML='<td colspan="8">'+(i?'Bộ kiểm tra bổ sung':'Bộ dùng để phát triển')+'</td>';$('measured').append(group)
+  }
+  let current=strict?r.noDeflate:r.v3
+  let tr=document.createElement('tr'),nums=[r.v1,r.v2,r.v30,current,r.zip,r.seven]
+  if(current===Math.min(...nums))wins++
+  if(current>r.v30)loss++
+  tr.innerHTML='<td>'+titles2[i]+'<div class="sub">'+(strict&&r.mode.includes('DEFLATE')?'Vòng hoặc lưu nguyên':r.mode)+'</div></td><td>'+fmt(r.bytes)+'</td>'+nums.map(n=>'<td class="'+(n===Math.min(...nums)?'best':'')+'">'+fmt(n)+'</td>').join('')
+  $('measured').append(tr)
+ })
+ $('tally').textContent='V3.1 có gói nhỏ nhất trên '+wins+'/'+results.length+' tệp, kể cả đồng hạng. '+(loss?'Có '+loss+' gói lớn hơn V3.0.':'Không có gói nào lớn hơn V3.0 trong bộ mẫu này.')
+}
+$('auto').onclick=()=>compare31(false);$('only').onclick=()=>compare31(true);compare31(false)
+$('report').onclick=()=>csv(results,'Trit-Lab-3.1')
+function illustrate(){
+ let x=Number($('value').value),q=Math.floor((x+4)/9),r=x-9*q,v=x
+ $('current').textContent=fmt(x)
+ let digits=[]
+ for(let i=0;i<11;i++){
+  let hi=Math.floor((v+1)/3),t=v-3*hi
+  digits.unshift('<b>'+['−1','0','+1'][1+t]+'</b>');v=hi
+ }
+ $('trits').innerHTML=digits.join('')
+ $('math').textContent='9 × ('+fmt(q)+') + ('+r+') = '+fmt(9*q+r)
+ $('explain').textContent='Nếu bỏ phần dư, kết quả là '+fmt(q*9)+'. Giữ đủ hai trit cuối, sai số khôi phục bằng 0.'
+}
+$('value').oninput=illustrate;illustrate()
 function end(s,bad=false){
  active?.terminate();active=null
  if(url)URL.revokeObjectURL(url);url=null
@@ -1267,8 +1548,8 @@ function end(s,bad=false){
  $('status').textContent=s;$('status').className=bad?'bad':''
 }
 function clearAll(){
- end('Sẵn sàng kiểm tra.')
- rows=[];$('bars').textContent='';$('csv').hidden=true
+ ticket++;restored=null;$('verify').hidden=true;$('match').textContent='';end('Sẵn sàng kiểm tra.')
+ $('tip').textContent='Chọn dung lượng để tải gói.';rows=[];$('bars').textContent='';$('csv').hidden=true
  $('size').textContent=bytes(src?src.size:new Blob([$('input').value]).size)
 }
 function select(i){
@@ -1294,7 +1575,16 @@ function start(file,decode=false){
   if(w!==active)return
   if(d.text){$('status').textContent=d.text;return}
   if(d.error)return end(d.error,true)
-  if(d.done)return end(d.done)
+  if(d.done){
+   if(!decode&&rows.length){
+    let min=Math.min(...rows.map(r=>r.output))
+    Array.from($('bars').children).forEach((el,i)=>el.classList.toggle('low',rows[i].output===min))
+    let winners=rows.filter(r=>r.output===min).map(r=>r.version).join(', ')
+    $('tip').textContent='Nhỏ nhất trong lượt này · '+winners+' ('+bytes(min)+'). Chọn dung lượng để tải gói.'
+   }
+   return end(d.done)
+  }
+  if(decode){restored=d.blob;$('verify').hidden=false}
   let n=d.blob.size,line=document.createElement('div');line.className='score'
   line.innerHTML='<strong></strong><div class="meter"><div></div></div><button></button><small></small>'
   line.querySelector('strong').textContent=d.label
@@ -1305,7 +1595,7 @@ function start(file,decode=false){
   $('bars').append(line)
   rows.push({version:d.label,input:file.size,output:n,method:d.method,check:decode?'CRC32':'byte'})
   let scale=Math.max(1,file.size,...rows.map(r=>r.output))
-  Array.from($('bars').children).forEach((el,i)=>{let m=el.querySelector('.meter div');m.style.width=(rows[i].output*100/scale)+'%';m.style.background=rows[i].version==='V3.0'?'#07977e':'#617ca6'})
+  Array.from($('bars').children).forEach((el,i)=>{let m=el.querySelector('.meter div');m.style.width=(rows[i].output*100/scale)+'%';m.style.background=rows[i].version==='V3.1'?'#07977e':'#617ca6'})
   $('csv').hidden=false
  }
  w.postMessage({file,text:mode===0||mode===3,strict:$('strict').checked,refs:$('refs').checked,decode})
@@ -1325,4 +1615,22 @@ function loadFile(e){
 }
 $('file').onchange=$('arc').onchange=loadFile
 select(0);$('run').click()
+
+$('verify').onclick=()=>$('original').click()
+$('original').onchange=async e=>{
+ const a=e.target.files[0],b=restored
+ e.target.value=''
+ if(!a||!b)return
+ const id=++ticket,msg=$('match')
+ if(a.size!==b.size){msg.textContent='Khác kích thước · gốc '+bytes(a.size)+', khôi phục '+bytes(b.size);return}
+ try{
+  for(let i=0;i<a.size;i+=2097152){
+   let [x,y]=await Promise.all([a,b].map(f=>f.slice(i,i+2097152).arrayBuffer().then(v=>new Uint8Array(v))))
+   if(id!==ticket)return
+   for(let j=0;j<x.length;j++)if(x[j]!==y[j]){msg.textContent='Sai khác đầu tiên tại byte thứ '+fmt(i+j+1)+'.';return}
+   msg.textContent='Đã đối chiếu '+bytes(i+x.length)
+  }
+  msg.textContent='Đã đối chiếu đủ '+bytes(a.size)+' · Khớp từng byte với tệp gốc.'
+ }catch{if(id===ticket)msg.textContent='Không thể đọc tệp gốc. Hãy chọn lại tệp.'}
+}
 </script></html>

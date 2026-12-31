@@ -1,4 +1,4 @@
-if(typeof encode3==='undefined')importScripts('CVNSS.js','core.js','balanced.js','tri3.js','seven.js')
+if(typeof encode3==='undefined')importScripts('CVNSS.js','core.js','balanced.js','ternary.js','tri3.js','seven.js')
 const status=text=>postMessage({text})
 function row(label,blob,method,suffix){postMessage({label,blob,method,suffix})}
 async function create7(){
@@ -34,7 +34,7 @@ onmessage=async({data:{file,text,strict,refs,decode}})=>{
   status('Đang nén V3…')
   let r=await encode3(file,text,strict,(i,n)=>status('Đang nén V3 · '+Math.floor(i*100/n)+'%'),q)
   status('Đối chiếu V3 từng byte…');await decode3(r.blob,file)
-  row('V3.0',r.blob,[...new Set(r.modes.map(m=>ops3[m]))].join(' / ')||'Rỗng','.tri3')
+  row('V3.1',r.blob,[...new Set(r.modes.map(m=>ops3[m]))].join(' / ')||'Rỗng','.tri3')
   if(refs){
    a??=new Uint8Array(await file.arrayBuffer())
    for(let fmt of ['zip','7z']){
